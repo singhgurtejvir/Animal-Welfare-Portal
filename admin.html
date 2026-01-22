@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Ani-Wel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <div class="logo">
+                <h1>Ani-Wel</h1>
+                <p class="tagline">Admin Panel</p>
+            </div>
+            <nav class="admin-nav">
+                <button class="nav-item active" onclick="switchTab('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </button>
+                <button class="nav-item" onclick="switchTab('users')">
+                    <i class="fas fa-users"></i>
+                    Users
+                </button>
+                <button class="nav-item" onclick="switchTab('petCare')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                    Pet Care Cards
+                </button>
+                <button class="nav-item" onclick="switchTab('forums')">
+                    <i class="fas fa-comments"></i>
+                    Forums
+                </button>
+                <button class="nav-item" onclick="switchTab('events')">
+                    <i class="fas fa-calendar-alt"></i>
+                    Events
+                </button>
+                <button class="nav-item" onclick="switchTab('adoptions')">
+                    <i class="fas fa-paw"></i>
+                    Adoptions
+                </button>
+                <button class="nav-item" onclick="switchTab('blogs')">
+                    <i class="fas fa-blog"></i>
+                    Blogs
+                </button>
+            </nav>
+            <div class="admin-profile">
+                <div id="adminInfo"></div>
+                <button onclick="Adminlogout()" class="logout-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="admin-main">
+            <!-- Dashboard Overview -->
+            <section id="dashboard" class="admin-section active">
+                <h2>Dashboard Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <p id="totalUsers">Loading...</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Adoption Requests</h3>
+                        <p id="totalAdoptions">Loading...</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Blog Posts</h3>
+                        <p id="totalBlogs">Loading...</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Users</h3>
+                        <p id="activeUsers">Loading...</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="activityChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Add this section with the other admin-sections -->
+            <section id="petCare" class="admin-section">
+                <h2>Pet Care Cards Management</h2>
+                <div class="action-bar">
+                    <input type="text" id="petCardSearch" placeholder="Search pet cards..." class="search-input">
+                    <button onclick="showAddPetCardModal()" class="admin-btn primary">Add New Pet Card</button>
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Pet Type</th>
+                                <th>Image</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="petCardTableBody">
+                            <!-- Pet card data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- User Management -->
+            <section id="users" class="admin-section">
+                <h2>User Management</h2>
+                <div class="action-bar">
+                    <input type="text" id="userSearch" placeholder="Search users..." class="search-input">
+                    <button onclick="downloadUserData()" class="admin-btn">Export Users (CSV)</button>
+                    <button onclick="showAddUserModal()" class="admin-btn primary">Add New User</button>
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Email</th>
+                                <th>Created At</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody">
+                            <!-- User data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="forums" class="admin-section">
+                <h2>Community Forums Management</h2>
+                <div class="action-bar">
+                    <input type="text" id="forumSearch" placeholder="Search forums..." class="search-input">
+                    <button onclick="showAddForumModal()" class="admin-btn primary">Add New Forum</button>
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Members</th>
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="forumTableBody">
+                            <!-- Forum data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="events" class="admin-section">
+                <h2>Event Management</h2>
+                <div class="action-bar">
+                    <input type="text" id="eventSearch" placeholder="Search events..." class="search-input">
+                    <button onclick="showAddEventModal()" class="admin-btn primary">Add New Event</button>
+                </div>
+
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Date</th>
+                                <th>Location</th>
+                                <th>Participants</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eventsTableBody">
+                            <!-- Event data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="admin-subsection"> <h3>Pending Event Requests</h3>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Requested By</th>
+                                    <th>Title</th>
+                                    <th>Date</th>
+                                    <th>Location</th>
+                                    <th>Description</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="eventRequestsTableBody">
+                                <tr><td colspan="6">Loading requests...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Adoption Requests -->
+            <section id="adoptions" class="admin-section">
+                <h2>Adoption Requests</h2>
+                <div class="action-bar">
+                    <input type="text" id="adoptionSearch" placeholder="Search adoptions..." class="search-input">
+                    <select id="adoptionStatus" class="status-filter">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Pet Name</th>
+                                <th>Species</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adoptionTableBody">
+                            <!-- Adoption data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Blog Management -->
+            <section id="blogs" class="admin-section">
+                <h2>Blog Posts</h2>
+                <div class="action-bar">
+                    <input type="text" id="blogSearch" placeholder="Search blogs..." class="search-input">
+                </div>
+                <div class="blog-grid" id="blogGrid">
+                    <!-- Blog posts will be populated here -->
+                </div>
+            </section>
+        </main>
+        
+    </div>
+
+    <!-- Modals -->
+    <div id="addPetCardModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addPetCardModal')">&times;</span>
+            <h2>Add New Pet Care Card</h2>
+            <form id="addPetCardForm" class="admin-form">
+                <div class="form-group">
+                    <label for="petCardType">Pet Type (lowercase, no spaces, e.g., "dog")</label>
+                    <input type="text" id="petCardType" required pattern="[a-z]+" title="Lowercase letters only, no spaces">
+                </div>
+                <div class="form-group">
+                    <label for="petCardImage">Image URL</label>
+                    <input type="url" id="petCardImage" required>
+                    <img id="petCardImagePreview" src="" class="pet-image-preview" style="display: none;">
+                </div>
+                <div class="form-group">
+                    <label for="petCardTitle">Card Title</label>
+                    <input type="text" id="petCardTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Care Information</label>
+                    <div id="petCardCareInfo">
+                        <!-- Dynamic fields will be added here -->
+                    </div>
+                    <button type="button" onclick="addCareInfoField()" class="admin-btn secondary">+ Add Care Section</button>
+                </div>
+                <button type="submit" class="admin-btn">Add Pet Card</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Pet Card Modal -->
+    <div id="editPetCardModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('editPetCardModal')">&times;</span>
+            <h2>Edit Pet Care Card</h2>
+            <form id="editPetCardForm" class="admin-form">
+                <input type="hidden" id="editPetCardId">
+                <div class="form-group">
+                    <label for="editPetCardType">Pet Type</label>
+                    <input type="text" id="editPetCardType" required readonly>
+                </div>
+                <div class="form-group">
+                    <label for="editPetCardImage">Image URL</label>
+                    <input type="url" id="editPetCardImage" required>
+                    <img id="editPetCardImagePreview" src="" class="pet-image-preview">
+                </div>
+                <div class="form-group">
+                    <label for="editPetCardTitle">Card Title</label>
+                    <input type="text" id="editPetCardTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Care Information</label>
+                    <div id="editPetCardCareInfo">
+                        <!-- Dynamic fields will be added here -->
+                    </div>
+                    <button type="button" onclick="addEditCareInfoField()" class="admin-btn secondary">+ Add Care Section</button>
+                </div>
+                <button type="submit" class="admin-btn">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="forumModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('forumModal')">&times;</span>
+            <h2 id="forumModalTitle">Add New Forum</h2>
+            <form id="forumForm" class="admin-form">
+                <input type="hidden" id="forumId">
+                <div class="form-group">
+                    <label for="forumName">Forum Name</label>
+                    <input type="text" id="forumName" required>
+                </div>
+                <div class="form-group">
+                    <label for="forumCategory">Category</label>
+                    <select id="forumCategory" required>
+                        <option value="pet-type">Pet Type</option>
+                        <option value="location">Location</option>
+                        <option value="special-interest">Special Interest</option>
+                        <option value="general">General</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="forumDescription">Description</label>
+                    <textarea id="forumDescription" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="forumImage">Image URL (Optional)</label>
+                    <input type="url" id="forumImage">
+                    <img id="forumImagePreview" src="" style="max-width: 200px; display: none;">
+                </div>
+                <div class="form-group">
+                    <label for="forumTags">Tags (comma separated)</label>
+                    <input type="text" id="forumTags" placeholder="e.g., dog, mumbai, training">
+                </div>
+                <button type="submit" class="admin-btn">Save Forum</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Event Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('eventModal')">&times;</span>
+            <h2 id="eventModalTitle">Add New Event</h2>
+            <form id="eventForm" class="admin-form">
+                <input type="hidden" id="eventId">
+                <div class="form-group">
+                    <label for="eventTitle">Title</label>
+                    <input type="text" id="eventTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" rows="4" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventDate">Date</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTime">Time</label>
+                        <input type="time" id="eventTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation">Location</label>
+                    <input type="text" id="eventLocation" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventMaxParticipants">Max Participants (0 for unlimited)</label>
+                    <input type="number" id="eventMaxParticipants" min="0">
+                </div>
+                <button type="submit" class="admin-btn">Save Event</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addUserModal')">&times;</span>
+            <h2>Add New User</h2>
+            <form id="addUserForm" class="admin-form">
+                <div class="form-group">
+                    <label for="newUserEmail">Email</label>
+                    <input type="email" id="newUserEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="newUserPassword">Password</label>
+                    <input type="password" id="newUserPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newUserRole">Role</label>
+                    <select id="newUserRole">
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="admin-btn">Add User</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="editUserModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('editUserModal')">&times;</span>
+            <h2>Edit User</h2>
+            <form id="editUserForm" class="admin-form">
+                <div class="form-group">
+                    <label for="editUserEmail">Email</label>
+                    <input type="email" id="editUserEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="editUserRole">Role</label>
+                    <select id="editUserRole">
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="admin-btn">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Participant Details -->
+    <div id="participantModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+        <button class="modal-close-btn">&times;</button>
+        <h2>Event Participants</h2>
+        <div id="participantList">
+            <!-- Participant details will be dynamically inserted here -->
+        </div>
+        <button id="exportCsvBtn" class="export-btn">Export to CSV</button>
+        </div>
+    </div>
+  
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function Adminlogout(){
+            if (confirm('Are you sure you want to logout?')) {
+                sessionStorage.removeItem("currentUser");
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+
+    <script>
+        // Initialize theme for admin panel
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            if (!themeToggle) return;
+            
+            const html = document.documentElement;
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+            
+            // Initialize theme
+            function initTheme() {
+                const currentTheme = localStorage.getItem('theme') || 
+                                (prefersDark.matches ? 'dark' : 'light');
+                html.setAttribute('data-theme', currentTheme);
+                updateThemeIcon(currentTheme);
+            }
+            
+            // Update theme icon
+            function updateThemeIcon(theme) {
+                const icon = themeToggle.querySelector('i');
+                if (!icon) return;
+                
+                if (theme === 'dark') {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                } else {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                }
+            }
+            
+            // Initialize theme on page load
+            initTheme();
+            
+            // Toggle theme on button click
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThemeIcon(newTheme);
+                
+                // Add transition for smooth theme change
+                document.body.style.transition = 'background-color 0.3s ease, color 0.3s ease';
+                setTimeout(() => {
+                    document.body.style.transition = '';
+                }, 300);
+            });
+            
+            // Watch for system theme changes
+            prefersDark.addEventListener('change', e => {
+                if (!localStorage.getItem('theme')) {
+                    const newTheme = e.matches ? 'dark' : 'light';
+                    html.setAttribute('data-theme', newTheme);
+                    updateThemeIcon(newTheme);
+                }
+            });
+        });
+    </script>
+    
+</body>
+</html>

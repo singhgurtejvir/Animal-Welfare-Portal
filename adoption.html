@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Adoption - Ani-Wel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="adoption-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<script src="auth.js"></script>
+<script src="adoption.js"></script>
+<script src="script.js"></script>
+
+<body>
+  <!-- Theme Toggle Button -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+    <i class="fas fa-sun"></i>
+</button>
+<div class="main-content">
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="mobile-logo">
+        <h1>AniWel</h1>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+      <div class="hero-content">
+          <h2>Ani-Wel Animal Adoption</h2>
+          <p>Find your perfect pet companion</p>
+      </div>
+      <div class="hero-image">
+          <img src="https://images.pexels.com/photos/9354924/pexels-photo-9354924.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Happy pets">
+      </div>
+  </section>
+</div>
+<div class="container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+          <div class="logo">
+              <h1>AniWel</h1>
+              <p class="tagline">Animal Safe Zone</p>
+          </div>
+          <button class="sidebar-close" id="sidebarClose">
+              <i class="fas fa-times"></i>
+          </button>
+      </div>
+      
+      <nav class="sidebar-nav">
+          <a href="index.html" class="nav-item">
+              <i class="fas fa-home"></i>
+              <span>Home</span>
+          </a>
+          <a href="forum.html" class="nav-item">
+            <i class="fas fa-comments"></i>
+            <span>Community Forum</span>
+        </a>
+          <a href="adoption.html" class="nav-item active">
+              <i class="fas fa-paw"></i>
+              <span>Adoption</span>
+          </a>
+          <a href="blog.html" class="nav-item">
+              <i class="fas fa-dog"></i>
+              <span>Dogging</span>
+          </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+          <div id="authButtons" class="auth-buttons">
+              <a href="login.html" class="auth-btn">Login</a>
+              <a href="signup.html" class="auth-btn primary">Sign Up</a>
+          </div>
+      </div>
+  </aside>
+
+    <main class="main-content">
+      <div class="adoption-tabs">
+        <button class="tab-btn active" data-tab="adopt">Adopt a Pet</button>
+        <button class="tab-btn" data-tab="list">List for Adoption</button>
+        <button class="tab-btn" data-tab="quiz">Find Your Match</button>
+      </div>
+
+      <!-- Adopt a Pet Section -->
+      <section id="adopt" class="tab-content active">
+        <div class="search-container">
+          <input type="text" id="petSearch" class="search-input" placeholder="Search for pets...">
+          <div class="filters">
+            <select id="speciesFilter" class="filter-select">
+              <option value="">All Species</option>
+              <option value="dog">Dogs</option>
+              <option value="cat">Cats</option>
+              <option value="rabbit">Rabbits</option>
+              <option value="bird">Birds</option>
+              <option value="hamster">Hamsters</option>
+              <option value="fish">Fish</option>
+              <option value="parrot">Parrots</option>
+              <option value="turtle">Turtles</option>
+              <option value="guinea pig">Guinea Pigs</option>
+              <option value="hedgehog">Hedgehogs</option>
+              <option value="ferret">Ferrets</option>
+              <option value="chinchilla">Chinchillas</option>
+              <option value="other">Other</option>
+            </select>
+            <select id="ageFilter" class="filter-select">
+              <option value="">All Ages</option>
+              <option value="baby">Baby</option>
+              <option value="young">Young</option>
+              <option value="adult">Adult</option>
+              <option value="senior">Senior</option>
+              <option value="senior">Unspecific</option>
+            </select>
+          </div>
+        </div>
+      
+        <div id="petsGrid" class="pets-grid">
+          <!-- Pets will be dynamically added here -->
+        </div>
+      </section>
+
+      <!-- List for Adoption Section -->
+      <section id="list" class="tab-content">
+        <form id="listPetForm" class="list-pet-form">
+          <h3>List Your Pet for Adoption</h3>
+          
+          <!-- Pet's Name (Optional) -->
+          <label for="pet-name">Pet's Name (Optional)</label>
+          <input type="text" id="petName" placeholder="Enter pet's name (optional)" />
+          
+          <!-- Species Dropdown -->
+          <label for="species">Species</label>
+          <select id="species">
+            <option value="">Select Species</option>
+            <option value="dog">Dog</option>
+            <option value="cat">Cat</option>
+            <option value="rabbit">Rabbit</option>
+            <option value="bird">Bird</option>
+            <option value="hamster">Hamster</option>
+            <option value="fish">Fish</option>
+            <option value="parrot">Parrot</option>
+            <option value="turtle">Turtle</option>
+            <option value="guinea pig">Guinea Pig</option>
+            <option value="hedgehog">Hedgehog</option>
+            <option value="ferret">Ferret</option>
+            <option value="chinchilla">Chinchilla</option>
+            <option value="other">Other</option>
+          </select>
+          
+          <!-- Age -->
+          <label for="age">Age</label>
+          <input type="number" id="age" placeholder="Enter pet's age" required />
+          
+          <!-- Description -->
+          <label for="description">Description</label>
+          <textarea id="description" rows="4" placeholder="Describe your pet" required></textarea>
+          
+          <!-- Images -->
+          <label for="images">Images</label>
+          <input type="file" id="images" class="image-input" multiple />
+          <div class="image-preview"></div>
+          
+          <!-- Submit Button -->
+          <button type="submit" class="submit-btn">List for Adoption</button>
+        </form>
+      </section>
+
+        <!-- Pet Match Quiz Section -->
+      <section id="quiz" class="tab-content">
+        <div class="quiz-container">
+          <h2>Find Your Perfect Pet Match</h2>
+          <form id="quizForm" class="quiz-form">
+            <div class="quiz-question">
+              <h3>What's your living space like?</h3>
+              <label class="quiz-option">
+                <input type="radio" name="living" value="apartment">
+                <span>Apartment</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="living" value="house">
+                <span>House with yard</span>
+              </label>
+            </div>
+
+            <div class="quiz-question">
+              <h3>How active is your lifestyle?</h3>
+              <label class="quiz-option">
+                <input type="radio" name="activity" value="sedentary">
+                <span>Mostly sedentary</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="activity" value="moderate">
+                <span>Moderately active</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="activity" value="very">
+                <span>Very active</span>
+              </label>
+            </div>
+
+            <div class="quiz-question">
+              <h3>How much time can you dedicate to pet care daily?</h3>
+              <label class="quiz-option">
+                <input type="radio" name="time" value="minimal">
+                <span>Less than 1 hour</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="time" value="moderate">
+                <span>1-3 hours</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="time" value="lots">
+                <span>More than 3 hours</span>
+              </label>
+            </div>
+
+            <div class="quiz-question">
+              <h3>Do you have other pets?</h3>
+              <label class="quiz-option">
+                <input type="radio" name="otherPets" value="no">
+                <span>No</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="otherPets" value="cats">
+                <span>Yes, cats</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="otherPets" value="dogs">
+                <span>Yes, dogs</span>
+              </label>
+            </div>
+
+            <div class="quiz-question">
+              <h3>What's your experience with pets?</h3>
+              <label class="quiz-option">
+                <input type="radio" name="experience" value="none">
+                <span>First-time owner</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="experience" value="some">
+                <span>Some experience</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="experience" value="lots">
+                <span>Very experienced</span>
+              </label>
+            </div>
+
+            <!-- New Question: Noise Tolerance -->
+            <div class="quiz-question">
+              <h3>How much noise can you tolerate?</h3>
+              <label class="quiz-option">
+                <input type="radio" name="noiseTolerance" value="low">
+                <span>Low (quiet pets preferred)</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="noiseTolerance" value="moderate">
+                <span>Moderate (some noise is okay)</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="noiseTolerance" value="high">
+                <span>High (noise is not an issue)</span>
+              </label>
+            </div>
+
+            <!-- New Question: Budget -->
+            <div class="quiz-question">
+              <h3>What's your budget for pet care?</h3>
+              <label class="quiz-option">
+                <input type="radio" name="budget" value="low">
+                <span>Low (minimal expenses)</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="budget" value="moderate">
+                <span>Moderate (some expenses are okay)</span>
+            </label>
+              <label class="quiz-option">
+                <input type="radio" name="budget" value="high">
+                <span>High (cost is not an issue)</span>
+              </label>
+            </div>
+
+            <button type="submit" class="submit-btn">Find My Match</button>
+          </form>
+          <div id="quizResult" class="quiz-result"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <h2>AniWel</h2>
+            <p>Animal Safe Zone</p>
+        </div>
+        <div class="footer-links">
+            <div class="link-group">
+                <h5>Navigation</h5>
+                <a href="index.html">Home</a>
+                <a href="forum.html">Community Forum</a>
+                <a href="adoption.html">Adoption</a>
+                <a href="blog.html">Blogging</a>
+            </div>
+            <div class="link-group">
+                <h5>Legal</h5>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+            <div class="link-group">
+                <h5>Connect</h5>
+                <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 AniWel - All Rights Reserved</p>
+        <p class="footer-credit">Created by Students of CSE 2nd Year</p>
+    </div>
+  </footer>
+</body>
+</html>

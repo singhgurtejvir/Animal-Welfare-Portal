@@ -1,0 +1,478 @@
+
+.main-content {
+  margin-left: 300px;
+  min-height: 100vh;
+  transition: margin-left var(--transition-normal);
+  position: relative;
+  z-index: 1;
+  padding-bottom: 250px;
+}
+
+.container {
+  background-color: var(--bg-light);
+}
+/* Header styles */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 2rem 0;
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-left: 280px;
+  transition: margin-left var(--transition-normal);
+}
+
+body.sidebar-collapsed .header {
+  margin-left: 80px;
+}
+
+body.sidebar-collapsed .container {
+  margin-left: 80px;
+}
+
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+.sidebar.collapsed .nav-item i {
+  margin-right: 0;
+  font-size: 1.25rem;
+}
+
+/* Adoption Page Specific Styles */
+.adoption-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 0.5rem;
+    background: var(--surface);
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .tab-btn {
+    flex: 1;
+    padding: 1rem;
+    background: transparent;
+    border: none;
+    border-radius: 0.5rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+ 
+  .tab-btn:hover {
+    background: var(--primary-light);
+    color: white;
+  }
+  
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+  }
+  
+  .tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  .tab-content.active {
+    display: block;
+  }
+  
+  /* Pets Grid */
+  .pets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  
+  .pet-card {
+    background: var(--card-bg);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+  }
+  
+  .pet-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .pet-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  
+  .pet-info {
+    padding: 1.5rem;
+  }
+  
+  .pet-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .pet-details {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+  
+  .adopt-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .adopt-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  /* Filters */
+  .filters {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  
+  .filter-select {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+  
+/* List Pet Form */
+/* Form Container */
+.list-pet-form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--card-bg);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-md);
+}
+
+/* Input Fields and Textareas */
+.list-pet-form input,
+.list-pet-form select,
+.list-pet-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--input-border);
+  border-radius: 0.5rem;
+}
+
+/* Placeholder Styling */
+.list-pet-form input::placeholder,
+.list-pet-form textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+/* Buttons */
+.submit-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--button-bg);
+  color: white;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: var(--button-hover-bg);
+}
+
+/* Headings and Labels */
+.list-pet-form h3,
+.list-pet-form label {
+  color: var(--text-primary);
+}
+
+/* File Upload Styling */
+.image-input {
+  display: block;
+}
+
+.image-preview {
+  margin-top: 1rem;
+}
+
+/* Quiz Styles */
+.quiz-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--card-bg); /* Use theme variable instead of fixed white */
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.quiz-question {
+  margin-bottom: 2rem;
+}
+
+.quiz-question h3 {
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    background: var(--primary-extra-light);
+    color: var(--text-primary); /* Ensure text is visible in both themes */
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border: 1px solid var(--medium-gray);
+}
+
+[data-theme="dark"] .quiz-option {
+  background: var(--primary-extra-light);
+  color: var(--text-primary);
+  border-color: var(--medium-gray);
+}
+
+/* Specific styles for dark theme */
+[data-theme="dark"] .quiz-option {
+    background: var(--medium-gray);
+    color: var(--text-light); /* Keep this for dark theme */
+    border-color: var(--dark-gray);
+}
+
+/* Hover states (apply to both themes) */
+.quiz-option:hover {
+    background: var(--primary-light);
+    color: var(--white);
+}
+
+[data-theme="dark"] .quiz-option:hover {
+    background: var(--primary-dark);
+    color: var(--white);
+}
+
+.quiz-option input[type="radio"] {
+  margin-right: 0.75rem;
+  accent-color: var(--primary);
+}
+
+/* Quiz result styles */
+.quiz-result {
+  display: none;
+  padding: 1.5rem;
+  background-color: var(--color-bg-secondary);
+  border-radius: 0.5rem;
+  margin-top: 1.5rem;
+  border: 1px solid var(--color-border);
+}
+
+.quiz-result.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+.quiz-result-content {
+  text-align: center;
+}
+
+.quiz-result h3 {
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.quiz-result p {
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.quiz-result-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+ 
+.submit-btn{
+  width: 100%;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sidebar.collapsed {
+  width: 80px;
+}
+
+.main-content.sidebar-collapsed {
+  margin-left: 80px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) 
+{
+  .adoption-tabs {
+    flex-direction: column;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+ 
+  .quiz-container {
+    padding: 1rem;
+  }
+
+  .list-pet-form {
+    padding: 1rem;
+    font-size: smaller;
+     box-shadow: none; /*Simplify shadows on smaller devices */
+    border-radius: none;
+  }
+}
+
+  input, textarea {
+  background-color: white; /* White background for light mode */
+  color: black;            /* Black text for light mode */
+  border: 1px solid #ccc;  /* Optional border styling */
+}
+
+/* Styles for dark mode */
+@media (prefers-color-scheme: dark) {
+  input, textarea {
+    background-color: var(--surface); /* Dark background for dark mode */
+    color: white;           /* White text for dark mode */
+    border: 1px solid #555; /* Adjusted border for better contrast */
+  }
+}
+
+  /* Placeholder for dark mode adjustments */
+@media (prefers-color-scheme: dark) 
+{
+    .quiz-option:hover {
+    background: var(--primary-dark); /* Adjust hover color for dark mode */
+    color: white;
+  }
+
+  :root 
+  {
+    background-color: var(--background);
+    color-scheme: dark;
+    color: var(--text-primary);
+    /* Override other styles as needed and Ensure all form elements have proper contrast */
+  input, select, textarea {
+    background-color: var(--white);
+    color: var(--text-primary);
+    border: 1px solid var(--medium-gray);
+  }
+
+  [data-theme="dark"] input,
+  [data-theme="dark"] select,
+  [data-theme="dark"] textarea {
+    background-color: var(--light-gray);
+    color: var(--text-light);
+    border-color: var(--dark-gray);
+  }
+    .submit-btn {
+      background-color: var(--button-bg);
+    }
+    .submit-btn:hover {
+      background-color: var(--button-hover-bg);
+    }
+    .list-pet-form {
+      background-color: var(--card-bg);
+    }
+  }
+}
+
+/* Button styles */
+.submit-btn, .tab-btn, .adopt-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+/* Primary buttons */
+.submit-btn, .adopt-btn {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.submit-btn:hover, .adopt-btn:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Tab buttons */
+.tab-btn {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text);
+  margin-right: 0.5rem;
+}
+
+.tab-btn.active, .tab-btn:hover {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+/* Secondary buttons */
+.submit-btn.secondary {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.submit-btn.secondary:hover {
+  background-color: var(--color-bg-tertiary);
+  border-color: var(--color-primary);
+}

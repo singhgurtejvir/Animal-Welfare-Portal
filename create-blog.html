@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dogging - New way of Blogging</title>
+  <link rel="stylesheet" href="blog-style.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+    <i class="fas fa-sun"></i>
+  </button>
+
+  <div class="main-content">
+    <header class="mobile-header">
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="mobile-logo">
+        <h1>AniWel</h1>
+      </div>
+    </header>
+  
+    <div class="create-blog-container">
+      <div class="create-blog-header">
+        <h1>Start Dogging</h1>
+        <p class="tagline">The new way of Blogging</p>
+      </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+          <div class="logo">
+              <h1>AniWel</h1>
+              <p class="tagline">Animal Safe Zone</p>
+          </div>
+          <button class="sidebar-close" id="sidebarClose">
+              <i class="fas fa-times"></i>
+          </button>
+      </div>
+      
+      <nav class="sidebar-nav">
+          <a href="index.html" class="nav-item">
+              <i class="fas fa-home"></i>
+              <span>Home</span>
+          </a>
+          <a href="blog.html" class="nav-item">
+              <i class="fas fa-dog"></i>
+              <span>Back</span>
+          </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+          <div id="authButtons" class="auth-buttons">
+              <a href="login.html" class="auth-btn">Login</a>
+              <a href="signup.html" class="auth-btn primary">Sign Up</a>
+          </div>
+      </div>
+    </aside>
+
+    <main class="editor-container">
+      <form class="blog-form">
+        <div class="form-group">
+          <label for="post-title">Post Title</label>
+          <input type="text" id="post-title" name="title" required
+                 class="form-input" placeholder="Enter your post title">
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category" name="category" required class="form-input">
+            <option value="">Select a category</option>
+            <option value="Dog Care">Dog Care</option>
+            <option value="Cat Care">Cat Care</option>
+            <option value="Pet Health">Pet Health</option>
+            <option value="Training">Training</option>
+            <option value="Nutrition">Nutrition</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="formatting-toolbar">
+          <button type="button" class="format-btn" title="Bold">B</button>
+          <button type="button" class="format-btn italic" title="Italic">I</button>
+          <button type="button" class="format-btn underline" title="Underline">U</button>
+          <select class="format-select">
+            <option value="p">Paragraph</option>
+            <option value="h1">Heading 1</option>
+            <option value="h2">Heading 2</option>
+            <option value="h3">Heading 3</option>
+          </select>
+          <select class="format-select">
+            <option value="">Font Family</option>
+            <option value="arial">Arial</option>
+            <option value="times">Times New Roman</option>
+            <option value="georgia">Georgia</option>
+            <option value="courier">Courier New</option>
+          </select>
+          <select class="format-select">
+            <option value="">Font Size</option>
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="content">Post Content</label>
+          <div class="editor-wrapper">
+            <div class="content-editor" id="content" contenteditable="true"
+                 placeholder="Write your blog post content here..."></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="post-image">Add Images</label>
+          <div class="image-upload-container">
+            <input type="file" id="post-image" name="images" accept="image/*" multiple class="image-input">
+            <div class="upload-placeholder">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="upload-icon">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <p>Click to upload images or drag and drop</p>
+              <p class="upload-note">Supported formats: JPG, PNG, GIF (Max 5MB each)</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="image-preview">
+          <!-- Preview thumbnails will appear here -->
+        </div>
+
+        <div class="form-group">
+          <button type="submit" class="submit-btn">Publish Post</button>
+        </div>
+      </form>
+    </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+          <div class="footer-logo">
+              <h2>AniWel</h2>
+              <p>Animal Safe Zone</p>
+          </div>
+          <div class="footer-links">
+              <div class="link-group">
+                  <h5>Navigation</h5>
+                  <a href="index.html">Home</a>
+                  <a href="forum.html">Community Forum</a>
+                  <a href="adoption.html">Adoption</a>
+                  <a href="blog.html">Blogging</a>
+              </div>
+              <div class="link-group">
+                  <h5>Legal</h5>
+                  <a href="#">Privacy Policy</a>
+                  <a href="#">Terms of Service</a>
+                  <a href="#">Cookie Policy</a>
+              </div>
+              <div class="link-group">
+                  <h5>Connect</h5>
+                  <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                  <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                  <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+              </div>
+          </div>
+      </div>
+      <div class="footer-bottom">
+          <p>&copy; 2025 AniWel - All Rights Reserved</p>
+          <p class="footer-credit">Created by Students of CSE 2nd Year</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="blog.js"></script>
+  <script src="theme.js"></script>
+
+  <script>
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function updateThemeIcon(theme) {
+      themeToggle.innerHTML = theme === 'dark' 
+        ? '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
+        : '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      html.setAttribute('data-theme', newTheme);
+      updateThemeIcon(newTheme);
+      
+      // Add transition class to body for smooth theme change
+      document.body.style.transition = 'background-color 0.3s ease, color 0.3s ease';
+      setTimeout(() => {
+        document.body.style.transition = '';
+      }, 300);
+    });
+
+    // Add event listener for image upload container
+    document.addEventListener('DOMContentLoaded', () => {
+      const imageUploadContainer = document.querySelector('.image-upload-container');
+      const imageInput = document.querySelector('.image-input');
+
+      if (imageUploadContainer && imageInput) {
+        imageUploadContainer.addEventListener('click', () => {
+          imageInput.click(); // Trigger the file input when the container is clicked
+        });
+      }
+    });
+  </script>
+</body>
+</html>

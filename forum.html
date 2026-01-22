@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Forum - AniWel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="forum.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <h1>AniWel</h1>
+                <p class="tagline">Animal Safe Zone</p>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="forum.html" class="nav-item active">
+                <i class="fas fa-comments"></i>
+                <span>Community Forum</span>
+            </a>
+            <a href="adoption.html" class="nav-item">
+                <i class="fas fa-paw"></i>
+                <span>Adoption</span>
+            </a>
+            <a href="blog.html" class="nav-item">
+                <i class="fas fa-dog"></i>
+                <span>Dogging</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div id="authButtons" class="auth-buttons">
+                <a href="login.html" class="auth-btn">Login</a>
+                <a href="signup.html" class="auth-btn primary">Sign Up</a>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="mobile-logo">
+                <h1>AniWel</h1>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Welcome to Animal Safe Zone</h2>
+                <p>Connect with pet lovers and join community events</p>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.pexels.com/photos/5732446/pexels-photo-5732446.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Happy pets">
+            </div>
+        </section>
+
+        <main class="forum-container">
+            <!-- Tab Navigation -->
+            <div class="forum-tabs">
+                <button class="tab-btn active" data-tab="forums">Community Forums</button>
+                <button class="tab-btn" data-tab="events">Events</button>
+                <button class="tab-btn admin-only" data-tab="manage-events" style="display:none;">Manage Events</button>
+            </div>
+
+            <!-- Forums Section -->
+            <section id="forums" class="tab-content active">
+                <!-- Forum Header -->
+                <section class="forum-header">
+                    <h2>Community Forums</h2>
+                    <p>Connect with other pet owners, share advice, and join discussions.</p>
+                </section>
+
+                <!-- Forum Groups -->
+                <section class="forum-groups">
+                    <h3>Browse Groups</h3>
+                    <div class="groups-grid" id="groupsGrid">
+                        <!-- Groups will be loaded here -->
+                    </div>
+                </section>
+            </section>
+
+            <!-- Events Section -->
+            <section id="events" class="tab-content">
+                <div class="events-header">
+                    <h3>Upcoming Events</h3>
+                </div>
+
+                <div id="eventsContainer" class="events-list">
+                    <!-- Events will be dynamically loaded here -->
+                </div>                
+                
+                <button id="requestEventBtn" class="btn btn-primary">Request New Event</button>
+
+            </section>
+        </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>AniWel</h2>
+                    <p>Animal Safe Zone</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h5>Navigation</h5>
+                        <a href="index.html">Home</a>
+                        <a href="forum.html">Community Forum</a>
+                        <a href="adoption.html">Adoption</a>
+                        <a href="blog.html">Blogging</a>
+                    </div>
+                    <div class="link-group">
+                        <h5>Legal</h5>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                    <div class="link-group">
+                        <h5>Connect</h5>
+                        <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                        <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AniWel - All Rights Reserved</p>
+                <p class="footer-credit">Created by Students of CSE 2nd Year</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal for Event Details -->
+    <div id="eventModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+        <button class="modal-close-btn">&times;</button>
+        <div id="modalEventContent">
+            <!-- Event details will be dynamically inserted here -->
+        </div>
+        </div>
+    </div>
+
+    <!-- Add this modal near the bottom of forum.html -->
+    <div id="eventRequestModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('eventRequestModal')">&times;</span>
+            <h3>Request New Event</h3>
+            <form id="eventRequestForm">
+                <div class="form-group">
+                    <label for="requestEventTitle">Event Title</label>
+                    <input type="text" id="requestEventTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="requestEventDescription">Description</label>
+                    <textarea id="requestEventDescription" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="requestEventDate">Preferred Date</label>
+                    <input type="date" id="requestEventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="requestEventLocation">Suggested Location</label>
+                    <input type="text" id="requestEventLocation">
+                </div>
+                <button type="submit" class="submit-btn">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div id="postModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('postModal')">&times;</span>
+            <h3>Create New Post</h3>
+            <form id="postForm">
+                <div class="form-group">
+                    <label for="postForum">Select Forum</label>
+                    <select id="postForum" required>
+                        <!-- Options will be loaded from forums -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="postTitle">Title</label>
+                    <input type="text" id="postTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="postContent">Content</label>
+                    <textarea id="postContent" rows="6" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="postImage">Image (Optional)</label>
+                    <input type="file" id="postImage" accept="image/*">
+                    <div id="postImagePreview"></div>
+                </div>
+                <button type="submit" class="primary-button">Post</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="forum.js"></script>
+    <script>
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is admin and show admin tab if true
+            const currentUser = getCurrentUser();
+            if (currentUser && currentUser.isAdmin) {
+                document.querySelector('.admin-only').style.display = 'block';
+            }
+
+            // Tab switching
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.dataset.tab;
+                    
+                    // Update active states
+                    tabs.forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    tab.classList.add('active');
+                    document.getElementById(target).classList.add('active');
+                    
+                    // Load specific content when tab is clicked
+                    if (target === 'events') {
+                        initializeCalendar();
+                        loadUpcomingEvents();
+                    } else if (target === 'manage-events') {
+                        loadAdminEvents();
+                    }
+                });
+            });
+
+            // Initialize default tab content
+            initializeCalendar();
+            loadForums();
+            loadUpcomingEvents();
+        });
+
+        // Event management functions
+        function loadUpcomingEvents() {
+            const events = JSON.parse(localStorage.getItem('events')) || [];
+            const now = new Date();
+            const upcoming = events.filter(event => new Date(event.date) >= now)
+                                .sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            const eventsContainer = document.getElementById('eventsContainer');
+            eventsContainer.innerHTML = upcoming.map(event => `
+                <div class="event-card" onclick="showEventDetails('${event.id}')">
+                    <h4>${event.title}</h4>
+                    <p><i class="fas fa-calendar-alt"></i> ${new Date(event.date).toLocaleDateString()} at ${event.time}</p>
+                    <p><i class="fas fa-map-marker-alt"></i> ${event.location}</p>
+                    <p>${event.description.substring(0, 100)}${event.description.length > 100 ? '...' : ''}</p>
+                </div>
+            `).join('');
+        }
+
+        function loadAdminEvents() {
+            const events = JSON.parse(localStorage.getItem('events')) || [];
+            const adminList = document.getElementById('adminEventsList');
+            
+            adminList.innerHTML = events.map(event => `
+                <div class="admin-event-card">
+                    <div class="event-info">
+                        <h4>${event.title}</h4>
+                        <p>${new Date(event.date).toLocaleDateString()} • ${event.participants ? event.participants.length : 0} participants</p>
+                    </div>
+                    <div class="event-actions">
+                        <button onclick="editEvent('${event.id}')" class="action-btn edit">Edit</button>
+                        <button onclick="deleteEvent('${event.id}')" class="action-btn delete">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showEventDetails(eventId) {
+            const events = JSON.parse(localStorage.getItem('events')) || [];
+            const event = events.find(e => e.id === eventId);
+            if (!event) return;
+
+            const currentUser = getCurrentUser();
+            const isParticipant = currentUser && event.participants && event.participants.includes(currentUser.email);
+            
+            document.getElementById('eventDetailContent').innerHTML = `
+                <h3>${event.title}</h3>
+                <p><strong>Date:</strong> ${new Date(event.date).toLocaleDateString()}</p>
+                <p><strong>Time:</strong> ${event.time}</p>
+                <p><strong>Location:</strong> ${event.location}</p>
+                <p><strong>Description:</strong> ${event.description}</p>
+                <p><strong>Participants:</strong> ${event.participants ? event.participants.length : 0}${event.maxParticipants ? `/${event.maxParticipants}` : ''}</p>
+            `;
+
+            const enrollBtn = document.getElementById('enrollBtn');
+            if (isParticipant) {
+                enrollBtn.textContent = 'Already Enrolled';
+                enrollBtn.disabled = true;
+                enrollBtn.style.backgroundColor = '#10B981';
+            } else {
+                enrollBtn.textContent = 'Enroll in Event';
+                enrollBtn.disabled = false;
+                enrollBtn.style.backgroundColor = '';
+                enrollBtn.onclick = () => enrollInEvent(eventId);
+            }
+
+            document.getElementById('eventDetailModal').style.display = 'block';
+        }
+
+        function enrollInEvent(eventId) {
+            const currentUser = getCurrentUser();
+            if (!currentUser) {
+                alert('Please login to enroll in events');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const events = JSON.parse(localStorage.getItem('events')) || [];
+            const eventIndex = events.findIndex(e => e.id === eventId);
+            
+            if (eventIndex !== -1) {
+                const event = events[eventIndex];
+                
+                // Initialize participants array if it doesn't exist
+                if (!event.participants) {
+                    event.participants = [];
+                }
+                
+                // Check if user is already enrolled
+                if (event.participants.includes(currentUser.email)) {
+                    alert('You are already enrolled in this event!');
+                    return;
+                }
+                
+                // Check if event is full
+                if (event.maxParticipants && event.participants.length >= event.maxParticipants) {
+                    alert('This event is already full!');
+                    return;
+                }
+                
+                // Add user to participants
+                event.participants.push(currentUser.email);
+                localStorage.setItem('events', JSON.stringify(events));
+                
+                // Update UI
+                document.getElementById('enrollBtn').textContent = 'Already Enrolled';
+                document.getElementById('enrollBtn').disabled = true;
+                document.getElementById('enrollBtn').style.backgroundColor = '#10B981';
+                document.getElementById('enrollmentStatus').textContent = 'Successfully enrolled!';
+                
+                // Reload events lists
+                loadUpcomingEvents();
+                if (document.getElementById('manage-events').classList.contains('active')) {
+                    loadAdminEvents();
+                }
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Admin event management
+        document.getElementById('addEventBtn').addEventListener('click', () => {
+            document.getElementById('addEventModal').style.display = 'block';
+        });
+
+        document.getElementById('addEventForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newEvent = {
+                id: Date.now().toString(),
+                title: document.getElementById('eventTitle').value,
+                description: document.getElementById('eventDescription').value,
+                date: document.getElementById('eventDate').value,
+                time: document.getElementById('eventTime').value,
+                location: document.getElementById('eventLocation').value,
+                maxParticipants: document.getElementById('eventMaxParticipants').value || 0,
+                participants: [],
+                createdAt: new Date().toISOString()
+            };
+            
+            const events = JSON.parse(localStorage.getItem('events')) || [];
+            events.push(newEvent);
+            localStorage.setItem('events', JSON.stringify(events));
+            
+            document.getElementById('addEventForm').reset();
+            document.getElementById('addEventModal').style.display = 'none';
+            
+            // Refresh the appropriate view
+            if (document.getElementById('events').classList.contains('active')) {
+                loadUpcomingEvents();
+            } else if (document.getElementById('manage-events').classList.contains('active')) {
+                loadAdminEvents();
+            }
+        });
+
+        function editEvent(eventId) {
+            const events = JSON.parse(localStorage.getItem('events')) || [];
+            const event = events.find(e => e.id === eventId);
+            if (!event) return;
+
+            // Populate the form with event data
+            document.getElementById('eventTitle').value = event.title;
+            document.getElementById('eventDescription').value = event.description;
+            document.getElementById('eventDate').value = event.date;
+            document.getElementById('eventTime').value = event.time;
+            document.getElementById('eventLocation').value = event.location;
+            document.getElementById('eventMaxParticipants').value = event.maxParticipants;
+            
+            // Store the event ID in a hidden field
+            document.getElementById('addEventForm').dataset.editing = eventId;
+            
+            // Change the form title and submit button
+            document.querySelector('#addEventModal h3').textContent = 'Edit Event';
+            document.querySelector('#addEventModal button[type="submit"]').textContent = 'Save Changes';
+            
+            document.getElementById('addEventModal').style.display = 'block';
+        }
+
+        function deleteEvent(eventId) {
+            if (confirm('Are you sure you want to delete this event?')) {
+                const events = JSON.parse(localStorage.getItem('events')) || [];
+                const updatedEvents = events.filter(e => e.id !== eventId);
+                localStorage.setItem('events', JSON.stringify(updatedEvents));
+                loadAdminEvents();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sign Up - Ani-Wel</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </head>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <h1>AniWel</h1>
+                <p class="tagline">Animal Safe Zone</p>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="forum.html" class="nav-item">
+                <i class="fas fa-comments"></i>
+                <span>Community Forum</span>
+            </a>
+            <a href="adoption.html" class="nav-item">
+                <i class="fas fa-paw"></i>
+                <span>Adoption</span>
+            </a>
+            <a href="blog.html" class="nav-item">
+                <i class="fas fa-dog"></i>
+                <span>Dogging</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div id="authButtons" class="auth-buttons">
+                <a href="login.html" class="auth-btn">Login</a>
+                <a href="signup.html" class="auth-btn primary">Sign Up</a>
+            </div>
+        </div>
+    </aside>
+
+    <body>
+    <div class="main-content">
+        <header class="mobile-header">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="mobile-logo">
+                <h1>AniWel</h1>
+            </div>
+        </header>
+
+        <main class="auth-container">
+            <div class="auth-box">
+                <h2>Create Account</h2>
+                <form id="signupForm" class="auth-form" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" required class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="security-question">Security Question</label>
+                        <select id="security-question" required class="form-input">
+                            <option value="">Select a security question</option>
+                            <option value="What was your first pet's name?">What was your first pet's name?</option>
+                            <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
+                            <option value="What city were you born in?">What city were you born in?</option>
+                            <option value="What is your favorite book?">What is your favorite book?</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="security-answer">Security Answer</label>
+                        <input type="text" id="security-answer" required class="form-input">
+                    </div>
+                    <button type="submit" class="submit-btn">Sign Up</button>
+                </form>
+                <p class="auth-switch">
+                    Already have an account? <a href="login.html">Login</a>
+                </p>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>AniWel</h2>
+                <p>Animal Safe Zone</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h5>Navigation</h5>
+                    <a href="index.html">Home</a>
+                    <a href="forum.html">Community Forum</a>
+                    <a href="adoption.html">Adoption</a>
+                    <a href="blog.html">Blogging</a>
+                </div>
+                <div class="link-group">
+                    <h5>Legal</h5>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+                <div class="link-group">
+                    <h5>Connect</h5>
+                    <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                    <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AniWel - All Rights Reserved</p>
+            <p class="footer-credit">Created by Students of CSE 2nd Year</p>
+        </div>
+      </footer>
+
+    <script src="auth.js"></script>
+    <script src="theme.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function handleSignup(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const securityQuestion = document.getElementById('security-question').value;
+            const securityAnswer = document.getElementById('security-answer').value;
+
+            if (!securityQuestion || !securityAnswer) {
+                alert("Please set up your security question and answer");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert("Passwords don't match!");
+                return;
+            }
+
+            try {
+                const user = signup(email, password);
+                setSecurityQuestion(email, securityQuestion, securityAnswer);
+                window.location.href = 'index.html';
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+    </script>
+</body>
+</html>

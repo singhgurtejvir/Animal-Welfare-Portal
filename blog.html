@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dogging - New way of Blogging</title>
+    <link rel="stylesheet" href="blog-style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <div class="main-content">
+        <header class="mobile-header">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="mobile-logo">
+                <h1>AniWel</h1>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Dogging</h2>
+                <p>The new way of Blogging</p>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.pexels.com/photos/7348613/pexels-photo-7348613.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Happy pets">
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <h1>AniWel</h1>
+                    <p class="tagline">Animal Safe Zone</p>
+                </div>
+                <button class="sidebar-close" id="sidebarClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="forum.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Community Forum</span>
+                </a>
+                <a href="adoption.html" class="nav-item">
+                    <i class="fas fa-paw"></i>
+                    <span>Adoption</span>
+                </a>
+                <a href="blog.html" class="nav-item active">
+                    <i class="fas fa-dog"></i>
+                    <span>Dogging</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div id="authButtons" class="auth-buttons">
+                    <a href="login.html" class="auth-btn">Login</a>
+                    <a href="signup.html" class="auth-btn primary">Sign Up</a>
+                </div>
+            </div>
+        </aside>
+
+        <main>
+            <div class="create-post-btn">
+                <a href="create-blog.html" class="submit-btn">Create New Post</a>
+            </div>
+
+            <section class="blog-grid">
+                </section>
+        </main>
+
+        <div id="postModal" class="modal">
+            <div class="modal-content">
+                <span class="modal-close-btn">&times;</span>
+                <div id="modalPostContent">
+                    </div>
+            </div>
+        </div>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>AniWel</h2>
+                <p>Animal Safe Zone</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h5>Navigation</h5>
+                    <a href="index.html">Home</a>
+                    <a href="forum.html">Community Forum</a>
+                    <a href="adoption.html">Adoption</a>
+                    <a href="blog.html">Blogging</a>
+                </div>
+                <div class="link-group">
+                    <h5>Legal</h5>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+                <div class="link-group">
+                    <h5>Connect</h5>
+                    <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                    <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AniWel - All Rights Reserved</p>
+            <p class="footer-credit">Created by Students of CSE 2nd Year</p>
+        </div>
+    </footer>
+</div>
+
+    <script src="auth.js"></script>
+    <script src="blog.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const imageUploadContainer = document.querySelector('.image-upload-container');
+            const imageInput = document.querySelector('.image-input');
+
+            if (imageUploadContainer && imageInput) {
+                imageUploadContainer.addEventListener('click', () => {
+                    imageInput.click(); // Trigger the file input when the container is clicked
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

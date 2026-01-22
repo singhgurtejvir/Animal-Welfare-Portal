@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AniWel - Animal Safe Zone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <h1>AniWel</h1>
+                <p class="tagline">Animal Safe Zone</p>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="index.html" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="forum.html" class="nav-item">
+              <i class="fas fa-comments"></i>
+              <span>Community Forum</span>
+          </a>
+            <a href="adoption.html" class="nav-item">
+                <i class="fas fa-paw"></i>
+                <span>Adoption</span>
+            </a>
+            <a href="blog.html" class="nav-item">
+                <i class="fas fa-dog"></i>
+                <span>Dogging</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div id="authButtons" class="auth-buttons">
+                <a href="login.html" class="auth-btn">Login</a>
+                <a href="signup.html" class="auth-btn primary">Sign Up</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="mobile-logo">
+                <h1>AniWel</h1>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Welcome to Animal Safe Zone</h2>
+                <p>Find your perfect pet companion and learn how to care for them</p>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1586671267731-da2cf3ceeb80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2098&q=80" alt="Happy pets">
+            </div>
+        </section>
+
+        <section class="search-bar">
+          <form id="searchForm" class="search-container">
+            <input type="text" id="searchInput" placeholder="Search pets..." class="search-input">
+            <button type="submit" class="search-btn">
+              <i class="fas fa-search"></i>
+            </button>
+          </form>
+        </section>
+
+        <!-- Pet Cards Section -->
+        <section class="pet-section" id="petCardsContainer">  
+                <div class="card" data-pet="dog">
+                  <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80" alt="Dog" class="card-image">
+                  <h3>Dogs</h3>
+                  <div class="care-info">
+                    <h4>Feeding Guidelines</h4>
+                    <ul>
+                      <li>Puppies (under 6 months): 3-4 times daily</li>
+                      <li>Adult dogs: 2 times daily</li>
+                      <li>Fresh water always available</li>
+                    </ul>
+                    <h4>Exercise Needs</h4>
+                    <p>30-60 minutes of activity daily</p>
+                  </div>
+                </div>
+      
+                <div class="card" data-pet="cat">
+          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80" alt="Cat" class="card-image">
+          <h3>Cats</h3>
+          <div class="care-info">
+            <h4>Feeding Guidelines</h4>
+            <ul>
+              <li>Kittens: 3-4 times daily</li>
+              <li>Adult cats: 2 times daily</li>
+              <li>Fresh water always available</li>
+            </ul>
+            <h4>Litter Box Care</h4>
+            <p>Clean daily, complete change weekly</p>
+          </div>
+        </div>
+
+        <div class="card" data-pet="Rabbits">
+          <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=80" alt="Rabbit" class="card-image">
+          <h3>Rabbits</h3>
+          <div class="care-info">
+            <h4>Feeding Guidelines</h4>
+            <ul>
+              <li>Hay: Always available</li>
+              <li>Vegetables: 1 cup per 2 lbs body weight</li>
+              <li>Pellets: Age-appropriate amounts</li>
+            </ul>
+            <h4>Housing</h4>
+            <p>Minimum 4 times the size of the rabbit</p>
+          </div>
+        </div>
+
+        <div class="card" data-pet="hamsters">
+          <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&w=800&q=80" alt="Hamster" class="card-image">
+          <h3>Hamsters</h3>
+          <div class="care-info">
+            <h4>Feeding Guidelines</h4>
+            <ul>
+              <li>Commercial hamster food</li>
+              <li>Fresh vegetables in moderation</li>
+              <li>Fresh water daily</li>
+            </ul>
+            <h4>Exercise</h4>
+            <p>Provide wheel and toys for activity</p>
+          </div>
+        </div>
+
+        <div class="card" data-pet="fish">
+          <img src="https://images.pexels.com/photos/1125979/pexels-photo-1125979.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Fish" class="card-image">
+          <h3>Fish</h3>
+          <div class="care-info">
+            <h4>Feeding Guidelines</h4>
+            <ul>
+              <li>Small amounts 2-3 times daily</li>
+              <li>Species-appropriate food</li>
+              <li>Remove uneaten food</li>
+            </ul>
+            <h4>Water Quality</h4>
+            <p>Regular testing and maintenance</p>
+          </div>
+        </div>
+
+        <div class="card" data-pet="parrots">
+          <img src="https://images.pexels.com/photos/100576/pexels-photo-100576.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Parrot" class="card-image">
+          <h3>Parrots</h3>
+          <div class="care-info">
+            <h4>Feeding Guidelines</h4>
+            <ul>
+              <li>High-quality parrot pellets (60-70% of diet)</li>
+              <li>Fresh fruits and vegetables (30-40% of diet)</li>
+              <li>Nuts and seeds in moderation</li>
+              <li>Clean water daily</li>
+            </ul>
+            <h4>Cage Requirements</h4>
+            <p>Large cage with plenty of space to move around. Provide perches of different sizes and textures.</p>
+            <h4>Enrichment</h4>
+            <p>Provide a variety of toys, including chew toys, foraging toys, and puzzle toys.</p>
+            <h4>Social Interaction</h4>
+            <p>Parrots are social animals and need daily interaction and attention.</p>
+          </div>
+        </div>
+
+        <div class="card" data-pet="turtle">
+          <img src="https://images.pexels.com/photos/10467/pexels-photo-10467.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Turtle" class="card-image">
+          <h3>Turtles</h3>
+          <div class="care-info">
+            <h4>Feeding Guidelines</h4>
+            <ul>
+              <li>Commercial turtle pellets</li>
+              <li>Leafy greens (romaine lettuce, kale)</li>
+              <li>Occasional fruits and vegetables</li>
+              <li>Live insects (crickets, mealworms) for some species</li>
+            </ul>
+            <h4>Habitat</h4>
+            <p>Aquatic turtles need a large tank with both land and water areas. Terrestrial turtles need a secure enclosure with appropriate substrate.</p>
+            <h4>Lighting</h4>
+            <p>Provide UVB and UVA lighting for proper shell growth and health.</p>
+            <h4>Temperature</h4>
+            <p>Maintain appropriate temperature gradients within the enclosure.</p>
+          </div>
+        </div>
+
+        <div class="card" data-pet="guinea pig">
+          <img src="https://images.pexels.com/photos/50572/guinea-pig-guinea-pig-house-cavia-porcellus-form-domestica-50572.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Guinea Pig" class="card-image">
+          <h3>Guinea Pigs</h3>
+          <div class="care-info">
+            <h4>Feeding Guidelines</h4>
+            <ul>
+              <li>Unlimited Timothy hay</li>
+              <li>Fresh vegetables daily (leafy greens, bell peppers)</li>
+              <li>Guinea pig pellets (limited quantity)</li>
+              <li>Fresh water daily</li>
+            </ul>
+            <h4>Housing</h4>
+            <p>Spacious cage with solid bottom. Provide hiding places.</p>
+            <h4>Social Needs</h4>
+            <p>Guinea pigs are social animals and thrive in pairs or small groups.</p>
+            <h4>Vitamin C</h4>
+            <p>Supplement diet with Vitamin C, as guinea pigs cannot produce it themselves.</p>
+          </div>
+        </div>
+
+        <div class="card" data-pet="hedgehog">
+          <img src="https://images.pexels.com/photos/248246/pexels-photo-248246.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hedgehog" class="card-image">
+          <h3>Hedgehogs</h3>
+          <div class="care-info">
+            <h4>Feeding Guidelines</h4>
+            <ul>
+              <li>High-quality hedgehog food</li>
+              <li>Insects (mealworms, crickets) in moderation</li>
+              <li>Small amounts of cooked meat or vegetables</li>
+              <li>Fresh water daily</li>
+            </ul>
+            <h4>Housing</h4>
+            <p>Spacious cage with solid bottom. Provide hiding places and a running wheel.</p>
+            <h4>Temperature</h4>
+            <p>Maintain a warm environment (70-80°F).</p>
+            <h4>Social Interaction</h4>
+            <p>Hedgehogs are solitary animals and do not need companions.</p>
+          </div>
+        </div>
+
+        <div class="card" data-pet="ferret">
+          <img src="https://images.pexels.com/photos/12131382/pexels-photo-12131382.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Ferret" class="card-image">
+          <h3>Ferrets</h3>
+          <div class="care-info">
+            <h4>Feeding Guidelines</h4>
+            <ul>
+              <li>High-quality ferret food</li>
+              <li>Small amounts of meat-based treats</li>
+              <li>Fresh water daily</li>
+            </ul>
+            <h4>Housing</h4>
+            <p>Multi-level cage with solid bottom. Provide hiding places and toys.</p>
+            <h4>Social Needs</h4>
+            <p>Ferrets are social animals and thrive in pairs or small groups.</p>
+            <h4>Playtime</h4>
+            <p>Provide several hours of supervised playtime outside the cage daily.</p>
+          </div>
+        </div>
+
+        <div class="card" data-pet="chinchilla">
+          <img src="https://images.pexels.com/photos/4547060/pexels-photo-4547060.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Chinchilla" class="card-image">
+          <h3>Chinchillas</h3>
+          <div class="care-info">
+            <h4>Feeding Guidelines</h4>
+            <ul>
+              <li>High-quality chinchilla pellets</li>
+              <li>Timothy hay (unlimited)</li>
+              <li>Chinchilla-safe treats (rose hips, dried herbs) sparingly</li>
+              <li>Fresh, clean water daily</li>
+            </ul>
+            <h4>Housing</h4>
+            <p>Multi-level cage with solid bottom. Provide dust bath house and chew toys.</p>
+            <h4>Dust Baths</h4>
+            <p>Offer dust baths 2-3 times a week for coat maintenance.</p>
+            <h4>Temperature</h4>
+            <p>Keep in cool environment (60-70°F) as they are prone to heatstroke.</p>
+          </div>
+        </div>
+        </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+          <div class="footer-logo">
+              <h2>AniWel</h2>
+              <p>Animal Safe Zone</p>
+          </div>
+          <div class="footer-links">
+              <div class="link-group">
+                  <h5>Navigation</h5>
+                  <a href="index.html">Home</a>
+                  <a href="forum.html">Community Forum</a>
+                  <a href="adoption.html">Adoption</a>
+                  <a href="blog.html">Blogging</a>
+              </div>
+              <div class="link-group">
+                  <h5>Legal</h5>
+                  <a href="#">Privacy Policy</a>
+                  <a href="#">Terms of Service</a>
+                  <a href="#">Cookie Policy</a>
+              </div>
+              <div class="link-group">
+                  <h5>Connect</h5>
+                  <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                  <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+                  <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+              </div>
+          </div>
+      </div>
+      <div class="footer-bottom">
+          <p>&copy; 2025 AniWel - All Rights Reserved</p>
+          <p class="footer-credit">Created by Students of CSE 2nd Year</p>
+      </div>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const petCards = JSON.parse(localStorage.getItem('petCards')) || [];
+        const container = document.getElementById('petCardsContainer');
+                    container.innerHTML = petCards.map(card => `
+            <div class="card" data-pet="${card.type}">
+                <img src="${card.image}" alt="${card.title}" class="card-image">
+                <div class="care-info">
+                    <h3>${card.title}</h3>
+                    ${card.careInfo.map(info => `
+                        <h4>${info.title}</h4>
+                        <p>${info.content.replace(/\n/g, '<br>')}</p>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+    });
+    </script>
+</body>
+</html>
